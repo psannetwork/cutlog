@@ -3,7 +3,7 @@ package dev.utaa.cutlog.extension.editor;
 /** 速度の選択肢と、速度を変えたときの長さの計算。Android に依らないので単体テストで確かめる。 */
 final class Speed {
     static final float[] CHOICES = {0.5f, 0.75f, 1f, 1.5f, 2f};
-    /** 書き出した動画の長さの範囲。撮影秒数の選択（最大 15 秒）と揃える。 */
+    /** 速度変更後に書き出す動画の長さの範囲。撮影時間 15 秒超の等速出力は許可する。 */
     static final long MIN_OUTPUT_MS = 1000;
     static final long MAX_OUTPUT_MS = 15_000;
 

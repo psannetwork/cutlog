@@ -12,7 +12,7 @@ public enum Feature {
     IMPORT("import", "ファイルから投稿",
             "この画面に「ファイルから選ぶ」を出し、端末内の動画を今のログとして投稿できるようにします。"),
     RECORD_DURATION("record_duration", "撮影する長さ",
-            "撮影画面に長さのボタン（2〜15 秒）を出します。OFF のときは公式と同じ 2 秒で撮影します。");
+            "タップで 2〜60 秒を選び、長押しで任意の正の整数秒を入力できます。OFF のときは公式と同じ 2 秒で撮影します。");
 
     final String key;
     public final String title;

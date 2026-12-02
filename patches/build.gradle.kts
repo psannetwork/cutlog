@@ -5,7 +5,7 @@ patches {
         name = "cutlog"
         description = "setlog Android 向けの、投稿前編集パッチ。"
         source = "https://github.com/uta-a/cutlog"
-        author = "cutlog contributors"
+        author = "Psannetwork"
         contact = "https://github.com/uta-a/cutlog/issues"
         website = "https://github.com/uta-a/cutlog"
         license = "GPLv3"

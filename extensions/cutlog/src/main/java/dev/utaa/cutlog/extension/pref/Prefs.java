@@ -11,8 +11,8 @@ public final class Prefs {
     private static final String RECORD_SECONDS = "record_seconds";
     private static final String FEATURE_PREFIX = "feature_";
 
-    /** 撮影する長さの選択肢（秒）。先頭は公式と同じ長さ。 */
-    public static final int[] RECORD_SECONDS_CHOICES = {2, 3, 5, 10, 15};
+    /** タップで切り替える撮影秒数（秒）。先頭は公式と同じ長さ。 */
+    public static final int[] RECORD_SECONDS_CHOICES = {2, 3, 5, 10, 15, 20, 25, 30, 35, 40, 60};
 
     private Prefs() {}
 
@@ -31,16 +31,28 @@ public final class Prefs {
 
     public static int recordSeconds(Context context) {
         int seconds = prefs(context).getInt(RECORD_SECONDS, RECORD_SECONDS_CHOICES[0]);
-        for (int choice : RECORD_SECONDS_CHOICES) {
-            if (choice == seconds) {
-                return seconds;
-            }
-        }
-        return RECORD_SECONDS_CHOICES[0];
+        return isValidRecordSeconds(seconds) ? seconds : RECORD_SECONDS_CHOICES[0];
     }
 
     public static void setRecordSeconds(Context context, int seconds) {
+        if (!isValidRecordSeconds(seconds)) {
+            throw new IllegalArgumentException("Recording duration must be a positive number of seconds.");
+        }
         prefs(context).edit().putInt(RECORD_SECONDS, seconds).apply();
+    }
+
+    public static boolean isValidRecordSeconds(int seconds) {
+        return seconds > 0;
+    }
+
+    /** Tap cycles through the presets; a custom value returns to the default preset. */
+    public static int nextRecordSeconds(int current) {
+        for (int i = 0; i < RECORD_SECONDS_CHOICES.length; i++) {
+            if (RECORD_SECONDS_CHOICES[i] == current) {
+                return RECORD_SECONDS_CHOICES[(i + 1) % RECORD_SECONDS_CHOICES.length];
+            }
+        }
+        return RECORD_SECONDS_CHOICES[0];
     }
 
     /** 機能の ON/OFF。初期値はすべて ON（パッチを当てた時点で使うつもりの機能のため）。 */

@@ -124,7 +124,7 @@
     },
     {
       "name": "撮影秒数の選択",
-      "description": "撮影画面に撮影する長さ（2〜15 秒）を選ぶボタンを追加します。",
+      "description": "撮影する長さをタップで2〜60秒から選び、長押しで任意の秒数を入力できるボタンを追加します。",
       "default": true,
       "dependencies": [
         "BytecodePatch"
